@@ -110,5 +110,19 @@
     "section": "S102",
     "lastActivity": "2020-12-09",
     "totalActivity": "17:05:21"
+  },
+  {
+    "_id": "999",
+    "username": "nick_fury",
+    "password": "123",
+    "firstName": "Nick",
+    "lastName": "Fury",
+    "email": "nick_fury@kambaz.dev",
+    "dob": "1950-07-04",
+    "role": "ADMIN",
+    "loginId": "001234569S",
+    "section": "S101",
+    "lastActivity": "2020-12-10",
+    "totalActivity": "20:11:09"
   }
 ]

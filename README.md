@@ -1,6 +1,6 @@
 # webdev-server
 
-Express HTTP server for the Kambaz application (CS 5610, Chapter 5).
+Express HTTP server for the Kambaz application (CS 5610, Chapter 6).
 
 ```bash
 npm install
@@ -9,4 +9,5 @@ npm run dev      # nodemon + tsx on http://localhost:4000
 npm start        # tsx index.ts (Render start command)
 ```
 
-Data lives in memory, seeded from `Kambaz/Database/*.json`; a restart resets it.
+Data lives in MongoDB (`DATABASE_CONNECTION_STRING`). Seed a new database by importing
+`Kambaz/Database/*.json` into the collections of the same names.

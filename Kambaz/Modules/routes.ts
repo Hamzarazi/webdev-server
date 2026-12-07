@@ -1,23 +1,24 @@
 import ModulesDao from "./dao";
-export default function ModuleRoutes(app, db) {
-  const dao = ModulesDao(db);
-  const findModulesForCourse = (req, res) => {
+export default function ModuleRoutes(app) {
+  const dao = ModulesDao();
+  const findModulesForCourse = async (req, res) => {
     const { courseId } = req.params;
-    res.json(dao.findModulesForCourse(courseId));
+    const modules = await dao.findModulesForCourse(courseId);
+    res.json(modules);
   };
-  const createModuleForCourse = (req, res) => {
+  const createModuleForCourse = async (req, res) => {
     const { courseId } = req.params;
-    const module = { ...req.body, course: courseId };
-    res.json(dao.createModule(module));
+    const newModule = await dao.createModule({ ...req.body, course: courseId });
+    res.json(newModule);
   };
-  const deleteModule = (req, res) => {
-    const { moduleId } = req.params;
-    dao.deleteModule(moduleId);
-    res.sendStatus(200);
+  const deleteModule = async (req, res) => {
+    const status = await dao.deleteModule(req.params.moduleId);
+    res.json(status);
   };
-  const updateModule = (req, res) => {
+  const updateModule = async (req, res) => {
     const { moduleId } = req.params;
-    const module = dao.updateModule(moduleId, req.body);
+    await dao.updateModule(moduleId, req.body);
+    const module = await dao.findModuleById(moduleId);
     if (!module) {
       res.status(404).json({ message: `Module ${moduleId} not found` });
       return;

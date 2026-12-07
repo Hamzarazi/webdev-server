@@ -1,30 +1,34 @@
+import model from "./model";
 import { v4 as uuidv4 } from "uuid";
-export default function UsersDao(db) {
-  const findAllUsers = () => db.users;
-  const findUserById = (userId) => db.users.find((user) => user._id === userId);
-  const findUserByUsername = (username) =>
-    db.users.find((user) => user.username === username);
-  const findUserByCredentials = (username, password) =>
-    db.users.find((user) => user.username === username && user.password === password);
+export default function UsersDao() {
   const createUser = (user) => {
-    const newUser = { ...user, _id: uuidv4() };
-    db.users = [...db.users, newUser];
-    return newUser;
+    const { _id, ...rest } = user;
+    return model.create({ ...rest, _id: uuidv4() });
   };
-  const updateUser = (userId, userUpdates) => {
-    db.users = db.users.map((u) => (u._id === userId ? { ...u, ...userUpdates, _id: userId } : u));
-    return findUserById(userId);
+  const findAllUsers = () => model.find();
+  const findUserById = (userId) => model.findById(userId);
+  const findUserByUsername = (username) => model.findOne({ username });
+  const findUserByCredentials = (username, password) => model.findOne({ username, password });
+  const findUsersByRole = (role) => model.find({ role });
+  const findUsersByPartialName = (partialName) => {
+    const regex = new RegExp(partialName, "i");
+    return model.find({
+      $or: [{ firstName: { $regex: regex } }, { lastName: { $regex: regex } }],
+    });
   };
-  const deleteUser = (userId) => {
-    db.users = db.users.filter((u) => u._id !== userId);
-    db.enrollments = db.enrollments.filter((e) => e.user !== userId);
+  const updateUser = (userId, user) => {
+    const { _id, ...updates } = user;
+    return model.updateOne({ _id: userId }, { $set: updates });
   };
+  const deleteUser = (userId) => model.findByIdAndDelete(userId);
   return {
+    createUser,
     findAllUsers,
     findUserById,
     findUserByUsername,
     findUserByCredentials,
-    createUser,
+    findUsersByRole,
+    findUsersByPartialName,
     updateUser,
     deleteUser,
   };
